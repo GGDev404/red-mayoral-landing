@@ -1,0 +1,68 @@
+---
+// Iconos stroke-based (1.75px), mismo set que brand.jsx del producto.
+type IconName =
+  | 'dashboard'
+  | 'alerta'
+  | 'antena'
+  | 'gota'
+  | 'reloj'
+  | 'mapa'
+  | 'check';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  strokeWidth?: number;
+}
+const { name, size = 20, strokeWidth = 1.75 } = Astro.props;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'dashboard' && (
+    <>
+      <rect x="3" y="3" width="8" height="10" rx="1.5" />
+      <rect x="13" y="3" width="8" height="6" rx="1.5" />
+      <rect x="13" y="11" width="8" height="10" rx="1.5" />
+      <rect x="3" y="15" width="8" height="6" rx="1.5" />
+    </>
+  )}
+  {name === 'alerta' && (
+    <>
+      <path d="M12 3 L21 19 L3 19 Z" />
+      <path d="M12 10 L12 14" />
+    </>
+  )}
+  {name === 'antena' && (
+    <>
+      <path d="M12 11 L12 21" />
+      <path d="M9 21 L15 21" />
+      <path d="M8 8 Q8 5 12 5 Q16 5 16 8" />
+      <path d="M5 6 Q5 2 12 2 Q19 2 19 6" />
+      <circle cx="12" cy="10" r="1.5" fill="currentColor" />
+    </>
+  )}
+  {name === 'gota' && <path d="M12 3 Q6 11 6 15 Q6 20 12 20 Q18 20 18 15 Q18 11 12 3 Z" />}
+  {name === 'reloj' && (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <path d="M12 7 L12 12 L15 14" />
+    </>
+  )}
+  {name === 'mapa' && (
+    <>
+      <path d="M9 4 L3 6 L3 20 L9 18 L15 20 L21 18 L21 4 L15 6 Z" />
+      <path d="M9 4 L9 18" />
+      <path d="M15 6 L15 20" />
+    </>
+  )}
+  {name === 'check' && <path d="M5 12 L10 17 L19 7" />}
+</svg>

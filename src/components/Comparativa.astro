@@ -1,0 +1,135 @@
+---
+import Photo from './Photo.astro';
+import sinImg from '../assets/comp-sin.jpg';
+import conImg from '../assets/comp-con.jpg';
+
+const sin = [
+  'Recorrer el potrero a caballo para contar cabezas.',
+  'Un animal enfermo se detecta hasta que ya es grave.',
+  'No hay registro de quién comió, quién bebió, ni cuándo.',
+  'Depender de la memoria del vaquero para saber qué pasó.',
+];
+const con = [
+  'Dashboard que muestra el hato completo por zona, en vivo.',
+  'Alerta automática si un animal no se mueve por horas.',
+  'Bitácora completa de movimientos por arete.',
+  'Funciona con la red del propio rancho — sin depender de señal.',
+];
+---
+<section class="comparativa">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="t-eyebrow" style="margin-bottom:10px;">El problema real del campo</div>
+      <h2 class="t-h1" style="margin:0;">Cuando el hato es grande, un animal se pierde de vista.</h2>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card sin">
+        <div class="comp-photo">
+          <Photo src={sinImg} alt="Charros a caballo arreando el ganado" ratio="16/10" />
+        </div>
+        <h3>Sin Red Mayoral</h3>
+        <ul class="comp-list">
+          {sin.map((t) => (
+            <li><span class="mk">✕</span>{t}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="comp-card con">
+        <div class="comp-photo" style="border-color: var(--selva-2);">
+          <Photo src={conImg} alt="Ganadero revisando los datos de su hato en el campo" ratio="16/10" />
+        </div>
+        <h3>Con Red Mayoral</h3>
+        <ul class="comp-list">
+          {con.map((t) => (
+            <li><span class="mk">✓</span>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparativa {
+    padding: 90px 0;
+    background: var(--paper-2);
+    border-top: 1px solid var(--paper-4);
+    border-bottom: 1px solid var(--paper-4);
+  }
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .comp-photo {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--paper-4);
+  }
+  .comp-card {
+    border-radius: 12px;
+    padding: 32px 30px;
+    border: 1px solid var(--paper-4);
+  }
+  .comp-card.sin {
+    background: var(--paper);
+  }
+  .comp-card.con {
+    background: var(--selva);
+    color: var(--paper);
+    border-color: var(--selva-2);
+  }
+  .comp-card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 18px;
+  }
+  .comp-card.con h3 {
+    color: var(--paper);
+  }
+  .comp-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .comp-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .comp-list .mk {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+    font-size: 11px;
+  }
+  .comp-card.sin .mk {
+    background: var(--oxido-bg);
+    color: var(--oxido);
+  }
+  .comp-card.con .mk {
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--arena);
+  }
+  .comp-card.con li {
+    color: rgba(236, 230, 216, 0.9);
+  }
+
+  @media (max-width: 900px) {
+    .comp-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

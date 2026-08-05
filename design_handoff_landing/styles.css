@@ -1,0 +1,251 @@
+/* Red Mayoral — sistema visual
+   Paleta: Verde Selva + Café Cuero, fondos cemento/piedra
+   Tipografía: Fraunces (serif autoridad) + Geist (sans datos) + Geist Mono (códigos)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Cemento / piedra — fondos cálidos */
+  --paper: #ECE6D8;          /* fondo principal, "manta" */
+  --paper-2: #E2DBC9;        /* superficie 1 */
+  --paper-3: #D6CDB8;        /* superficie elevada */
+  --paper-4: #C3B89F;        /* hairline / bordes suaves */
+  --ink: #1A1612;            /* texto primario, casi negro tabaco */
+  --ink-2: #3D362C;          /* texto secundario */
+  --ink-3: #6B6253;          /* texto terciario / muted */
+  --ink-4: #8A8170;          /* placeholder */
+
+  /* Acentos — Selva + Cuero */
+  --selva: #1F3A2E;          /* verde selva profundo, primario */
+  --selva-2: #2C5141;
+  --selva-3: #4A7A63;
+  --cuero: #5C3A1E;          /* café cuero quemado */
+  --cuero-2: #8A6A3F;
+  --arena: #C8A24B;          /* arena/maíz, neutro cálido acento */
+
+  /* Semántica orgánica */
+  --pasto: #4F7A2E;          /* verde saludable pastizal */
+  --pasto-bg: #DCE5C7;
+  --humedo: #C28A1F;         /* amarillo arena húmeda — advertencia */
+  --humedo-bg: #F0DFB6;
+  --oxido: #8E2A1B;          /* rojo óxido/sangre — crítico */
+  --oxido-bg: #ECC9C0;
+
+  /* Tipografía */
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Geist", -apple-system, "Helvetica Neue", sans-serif;
+  --mono: "Geist Mono", "SF Mono", Menlo, monospace;
+
+  /* Sombras — secas, no flotantes */
+  --shadow-1: 0 1px 0 rgba(26,22,18,0.08), 0 1px 2px rgba(26,22,18,0.06);
+  --shadow-2: 0 1px 0 rgba(26,22,18,0.10), 0 2px 6px rgba(26,22,18,0.08);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.4), inset 0 -1px 0 rgba(26,22,18,0.06);
+
+  --radius: 6px;
+  --radius-lg: 10px;
+}
+
+[data-theme="dark"] {
+  --paper: #15130F;
+  --paper-2: #1E1B16;
+  --paper-3: #2A251D;
+  --paper-4: #3E372C;
+  --ink: #ECE6D8;
+  --ink-2: #C3B89F;
+  --ink-3: #8A8170;
+  --ink-4: #6B6253;
+
+  --selva: #6FA68A;
+  --selva-2: #4A7A63;
+  --selva-3: #2C5141;
+  --cuero: #C89968;
+  --cuero-2: #8A6A3F;
+  --arena: #D9B85F;
+
+  --pasto: #8FB964;
+  --pasto-bg: #2A3A1C;
+  --humedo: #E0B560;
+  --humedo-bg: #3D2F12;
+  --oxido: #D4604E;
+  --oxido-bg: #3D1A14;
+
+  --shadow-1: 0 1px 0 rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-2: 0 1px 0 rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.4);
+  --shadow-inset: inset 0 1px 0 rgba(255,255,255,0.04), inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Type scale */
+.t-display { font-family: var(--serif); font-weight: 600; font-size: 44px; line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: "opsz" 96, "SOFT" 0; }
+.t-h1 { font-family: var(--serif); font-weight: 600; font-size: 32px; line-height: 1.1; letter-spacing: -0.015em; }
+.t-h2 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+.t-h3 { font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 1.3; letter-spacing: 0; }
+.t-body { font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.45; }
+.t-small { font-family: var(--sans); font-weight: 500; font-size: 12px; line-height: 1.4; letter-spacing: 0.01em; }
+.t-eyebrow { font-family: var(--sans); font-weight: 600; font-size: 11px; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+.t-mono { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: -0.01em; }
+.t-num { font-family: var(--serif); font-weight: 600; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+/* Surfaces */
+.surface {
+  background: var(--paper-2);
+  border: 1px solid var(--paper-4);
+  border-radius: var(--radius-lg);
+}
+.surface-flat {
+  background: var(--paper-2);
+  border: 1px solid var(--paper-4);
+}
+.divider { height: 1px; background: var(--paper-4); }
+.divider-v { width: 1px; background: var(--paper-4); }
+
+/* Buttons */
+.btn {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+  transition: transform 80ms ease, background 120ms ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary {
+  background: var(--selva);
+  color: var(--paper);
+  border-color: var(--selva-2);
+  box-shadow: var(--shadow-inset);
+}
+.btn-primary:hover { background: var(--selva-2); }
+.btn-secondary {
+  background: var(--paper-2);
+  color: var(--ink);
+  border-color: var(--paper-4);
+}
+.btn-secondary:hover { background: var(--paper-3); }
+.btn-success {
+  background: var(--pasto);
+  color: #FAF7EE;
+  border-color: rgba(0,0,0,0.15);
+  box-shadow: var(--shadow-inset);
+}
+.btn-success:hover { filter: brightness(0.95); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+  border-color: transparent;
+}
+.btn-ghost:hover { background: var(--paper-3); }
+
+/* Inputs */
+.input {
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 11px 13px;
+  border-radius: var(--radius);
+  border: 1px solid var(--paper-4);
+  background: var(--paper);
+  color: var(--ink);
+  width: 100%;
+  outline: none;
+}
+.input:focus {
+  border-color: var(--selva);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--selva) 18%, transparent);
+}
+.input::placeholder { color: var(--ink-4); }
+
+/* Status pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.pill-ok { background: var(--pasto-bg); color: var(--pasto); border-color: color-mix(in oklab, var(--pasto) 30%, transparent); }
+.pill-ok .dot { background: var(--pasto); }
+.pill-warn { background: var(--humedo-bg); color: var(--humedo); border-color: color-mix(in oklab, var(--humedo) 30%, transparent); }
+.pill-warn .dot { background: var(--humedo); }
+.pill-crit { background: var(--oxido-bg); color: var(--oxido); border-color: color-mix(in oklab, var(--oxido) 30%, transparent); }
+.pill-crit .dot { background: var(--oxido); }
+.pill-neutral { background: var(--paper-3); color: var(--ink-2); border-color: var(--paper-4); }
+.pill-neutral .dot { background: var(--ink-3); }
+
+/* Tables */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.table thead th {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--paper-4);
+  background: var(--paper-2);
+}
+.table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--paper-4);
+  vertical-align: middle;
+  color: var(--ink);
+}
+.table tbody tr:hover td { background: color-mix(in oklab, var(--paper-3) 60%, transparent); }
+.table tbody tr:last-child td { border-bottom: none; }
+
+/* Misc */
+.kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 2px 5px;
+  background: var(--paper-3);
+  border: 1px solid var(--paper-4);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--ink-2);
+}
+
+.hairline { border-top: 1px solid var(--paper-4); }
+
+/* Texturas sutiles */
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 25% 30%, color-mix(in oklab, var(--paper-4) 35%, transparent) 0px, transparent 1px),
+    radial-gradient(circle at 75% 70%, color-mix(in oklab, var(--paper-4) 25%, transparent) 0px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Utilidades layout */
+.row { display: flex; }
+.col { display: flex; flex-direction: column; }
+.gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; } .gap-8 { gap: 32px; }
+.between { justify-content: space-between; }
+.center { align-items: center; justify-content: center; }
+.aic { align-items: center; }
+.mono-tab { font-family: var(--mono); font-variant-numeric: tabular-nums; }

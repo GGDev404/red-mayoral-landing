@@ -1,0 +1,214 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="cta-final" id="contacto">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h2>Lleva el monitoreo de tu rancho al siguiente nivel.</h2>
+        <p>
+          Agenda una demo con tu equipo. Te mostramos el sistema con datos de tu propio rancho
+          durante la instalación piloto.
+        </p>
+      </div>
+
+      <form class="cta-form" id="lead-form" novalidate>
+        <div class="form-fields">
+          <label>
+            Nombre
+            <input class="input" name="nombre" type="text" placeholder="Tu nombre" required />
+          </label>
+          <label>
+            Rancho
+            <input class="input" name="rancho" type="text" placeholder="Nombre del rancho" />
+          </label>
+          <label>
+            WhatsApp
+            <input class="input" name="whatsapp" type="tel" placeholder="+52 993 000 0000" required />
+          </label>
+          <label>
+            Cabezas de ganado aprox.
+            <input class="input" name="cabezas" type="text" placeholder="Ej. 150" />
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Solicitar demo</button>
+        </div>
+
+        <div class="form-ok" id="form-ok" hidden>
+          <div class="ok-check"><Icon name="check" size={22} strokeWidth={2} /></div>
+          <div class="ok-title">¡Listo!</div>
+          <div class="ok-sub">Te contactamos por WhatsApp en menos de 24 horas.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    padding: 100px 0;
+  }
+  .cta-box {
+    background: var(--selva);
+    color: var(--paper);
+    border-radius: 20px;
+    padding: 56px 60px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--arena) 0%, transparent 70%);
+    opacity: 0.35;
+  }
+  .cta-box h2 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 16px;
+    letter-spacing: -0.01em;
+  }
+  .cta-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(236, 230, 216, 0.82);
+    margin: 0;
+    max-width: 400px;
+  }
+  .cta-form {
+    background: var(--paper);
+    border-radius: 14px;
+    padding: 26px;
+    position: relative;
+    z-index: 1;
+  }
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cta-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  #submit-btn {
+    justify-content: center;
+    margin-top: 4px;
+    padding: 12px;
+  }
+  #submit-btn[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .form-error {
+    color: var(--oxido);
+    font-size: 12.5px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .form-ok {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 20px 8px;
+  }
+  .form-ok[hidden] {
+    display: none;
+  }
+  .ok-check {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--pasto-bg);
+    color: var(--pasto);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ok-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .ok-sub {
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 900px) {
+    .cta-box {
+      grid-template-columns: 1fr;
+      padding: 40px 28px;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const fields = document.getElementById('form-fields') ?? document.querySelector('.form-fields');
+  const ok = document.getElementById('form-ok');
+  const errBox = document.getElementById('form-error') as HTMLParagraphElement | null;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+  const showError = (msg: string) => {
+    if (!errBox) return;
+    errBox.textContent = msg;
+    errBox.hidden = false;
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (errBox) errBox.hidden = true;
+
+    if (!form.reportValidity()) return;
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = 'Enviando…';
+    }
+
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error ?? 'No se pudo enviar. Intenta de nuevo.');
+      }
+
+      // Éxito: ocultar campos, mostrar confirmación
+      (fields as HTMLElement | null)?.setAttribute('hidden', '');
+      if (fields instanceof HTMLElement) fields.style.display = 'none';
+      ok?.removeAttribute('hidden');
+    } catch (err) {
+      showError(err instanceof Error ? err.message : 'Ocurrió un error. Intenta de nuevo.');
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Solicitar demo';
+      }
+    }
+  });
+</script>

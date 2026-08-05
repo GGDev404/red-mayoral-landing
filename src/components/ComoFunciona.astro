@@ -1,0 +1,126 @@
+---
+import Photo from './Photo.astro';
+import tagImg from '../assets/step-tag.jpg';
+import antenaImg from '../assets/step-antena.jpg';
+import celularImg from '../assets/step-celular.jpg';
+
+const steps = [
+  {
+    n: 1,
+    title: 'Tag BLE en el arete',
+    desc: 'Cada animal lleva un tag de bajo consumo que reporta su posición por Bluetooth.',
+    photo: tagImg,
+    alt: 'Vaca con arete en la oreja',
+  },
+  {
+    n: 2,
+    title: 'Gateway ESP32 en el rancho',
+    desc: 'Antenas económicas escuchan los tags cercanos y arman la red del rancho.',
+    photo: antenaImg,
+    alt: 'Antena en un poste sobre el potrero',
+  },
+  {
+    n: 3,
+    title: 'Dashboard en tu celular',
+    desc: 'Ve el estado del hato completo, recibe alertas y actúa a tiempo.',
+    photo: celularImg,
+    alt: 'Persona revisando el celular en el campo',
+  },
+];
+---
+<section class="como-funciona" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head center">
+      <div class="t-eyebrow" style="margin-bottom:10px;">Instalación simple</div>
+      <h2 class="t-h1" style="margin:0;">De la vaca al celular, en tres pasos.</h2>
+    </div>
+    <div class="steps">
+      {steps.map((s) => (
+        <div class="step">
+          <div class="step-num">{s.n}</div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+          <div class="step-photo"><Photo src={s.photo} alt={s.alt} ratio="16/10" /></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .como-funciona {
+    padding: 96px 0;
+    background: var(--paper-2);
+    border-top: 1px solid var(--paper-4);
+    border-bottom: 1px solid var(--paper-4);
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 27px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--paper-4) 0 8px, transparent 8px 14px);
+  }
+  .step {
+    text-align: center;
+    padding: 0 22px;
+    position: relative;
+  }
+  .step-photo {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--paper-4);
+    margin-top: 20px;
+  }
+  .step-num {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    background: var(--selva);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    border: 4px solid var(--paper-2);
+    position: relative;
+    z-index: 1;
+  }
+  .step h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .step p {
+    font-size: 13.5px;
+    color: var(--ink-3);
+    line-height: 1.55;
+    margin: 0 auto;
+    max-width: 260px;
+  }
+
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps::before {
+      display: none;
+    }
+    .step {
+      margin-bottom: 32px;
+    }
+  }
+</style>

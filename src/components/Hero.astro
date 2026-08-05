@@ -1,0 +1,187 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import heroImg from '../assets/hero-rancho.jpg';
+
+const proof = [
+  { value: '184', label: 'cabezas monitoreadas / rancho piloto' },
+  { value: '<30s', label: 'frecuencia de lectura BLE' },
+  { value: '100%', label: 'funcional sin internet' },
+];
+---
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Red mesh ESP32 + tags BLE · para ranchos de toda Latinoamérica
+      </div>
+      <h1>Sabe dónde está<br />tu hato, <em>siempre.</em></h1>
+      <p class="hero-lede">
+        Monitoreo en tiempo real de comederos, bebederos y potreros. Alertas cuando un animal
+        deja de moverse — sin depender del internet del rancho.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-primary" style="padding:14px 22px; font-size:14px;">Solicitar demo</a>
+        <a href="/demo" class="btn btn-secondary" style="padding:14px 22px; font-size:14px;">Ver el sistema en vivo →</a>
+      </div>
+      <div class="hero-proof">
+        {proof.map((p) => (
+          <div>
+            <b>{p.value}</b>
+            <span>{p.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <Photo src={heroImg} alt="Hato de ganado en un rancho" ratio="4/3.1" eager />
+      <div class="hero-badge">
+        <div class="icon-box">
+          <Icon name="alerta" size={18} />
+        </div>
+        <div>
+          <b>3 animales requieren atención</b>
+          <span>Inactividad detectada · Potrero 1 y 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 76px 0 96px;
+    overflow: hidden;
+  }
+  .hero :global(.wrap) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    border: 1px solid var(--paper-4);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--pasto);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 58px;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0 0 22px;
+  }
+  .hero h1 em {
+    color: var(--selva);
+    font-style: normal;
+  }
+  .hero-lede {
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 480px;
+    margin: 0 0 32px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-ctas a {
+    text-decoration: none;
+  }
+  .hero-proof {
+    display: flex;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  .hero-proof div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hero-proof b {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .hero-proof span {
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  .hero-art {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-2);
+    border: 1px solid var(--paper-4);
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    background: color-mix(in oklab, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--paper-4);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-1);
+  }
+  .hero-badge .icon-box {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    flex: none;
+    background: var(--selva);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-badge b {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    display: block;
+  }
+  .hero-badge span {
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 900px) {
+    .hero :global(.wrap) {
+      grid-template-columns: 1fr;
+    }
+    .hero h1 {
+      font-size: 40px;
+    }
+  }
+</style>

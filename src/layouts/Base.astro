@@ -1,0 +1,68 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = 'Red Mayoral — Monitoreo inteligente de hato',
+  description = 'Monitoreo en tiempo real de tu hato: comederos, bebederos y potreros. Alertas cuando un animal deja de moverse, sin depender del internet del rancho.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1F3A2E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Precarga de las fuentes críticas above-the-fold (H1 serif + cuerpo) -->
+    <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--paper);
+    overflow-x: hidden;
+  }
+  a {
+    color: var(--selva);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--selva-2);
+    text-decoration: underline;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  section {
+    position: relative;
+  }
+  .section-head {
+    max-width: 620px;
+    margin: 0 0 48px;
+  }
+  .section-head.center {
+    margin-inline: auto;
+    text-align: center;
+  }
+</style>

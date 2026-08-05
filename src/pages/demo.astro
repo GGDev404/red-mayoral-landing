@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base title="Red Mayoral — Demo del sistema">
+  <Nav />
+  <main class="demo-wrap">
+    <div class="wrap">
+      <div class="t-eyebrow" style="margin-bottom:12px;">Demo en vivo</div>
+      <h1 class="t-display">El dashboard del sistema irá aquí.</h1>
+      <p>
+        Esta página es el punto de entrada para el demo interactivo de Red Mayoral (el dashboard
+        de monitoreo del hato). Conéctalo con la app de producto cuando esté lista.
+      </p>
+      <a href="/#contacto" class="btn btn-primary" style="margin-top:8px;">Solicitar acceso →</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .demo-wrap {
+    padding: 100px 0 140px;
+  }
+  .demo-wrap p {
+    max-width: 520px;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 18px 0 28px;
+  }
+  .demo-wrap .btn {
+    text-decoration: none;
+  }
+</style>
